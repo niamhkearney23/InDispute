@@ -16,10 +16,42 @@ export function client() {
   return new Anthropic();
 }
 
-function extractJson(text) {
-  const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
-  const raw = fence ? fence[1] : text;
-  return JSON.parse(raw.trim());
+export function extractJson(text) {
+  const fences = [...String(text).matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)].map((m) => m[1]);
+  const candidates = [...fences.reverse(), text];
+  let lastErr;
+  for (const raw of candidates) {
+    for (const attempt of [raw.trim(), raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1)]) {
+      try {
+        if (attempt) return JSON.parse(attempt);
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+  }
+  throw lastErr || new Error("no JSON found in the answer");
+}
+
+// One repair attempt, with no web search: the research is already done and paid for,
+// so a stray quote or comma should not throw the whole day away. It may only fix the
+// syntax. If it still does not parse, the run fails loudly as before.
+async function repairJson(anthropic, text, err) {
+  const response = await anthropic.messages.create({
+    model: MODEL,
+    max_tokens: 16000,
+    system: "You fix JSON syntax. You never change, add or remove any content.",
+    messages: [
+      {
+        role: "user",
+        content:
+          "This was meant to be one valid JSON object but it does not parse (" + String(err && err.message) + "). " +
+          "Return the same object as valid JSON in one ```json block. Fix only the syntax " +
+          "(quotes, commas, escaping). Do not change any wording, value, fact or URL.\n\n" + text,
+      },
+    ],
+  });
+  const fixed = response.content.filter((b) => b.type === "text").map((b) => b.text).join("\n");
+  return extractJson(fixed);
 }
 
 // Runs a research turn with web_search enabled, resuming through pause_turn
@@ -59,5 +91,10 @@ export async function research({ system, prompt, allowedDomains, maxUses = 10 })
     .map((b) => b.text)
     .join("\n");
 
-  return extractJson(text);
+  try {
+    return extractJson(text);
+  } catch (err) {
+    console.warn("The answer was not valid JSON (" + err.message + "). Trying one syntax repair.");
+    return repairJson(anthropic, text, err);
+  }
 }
