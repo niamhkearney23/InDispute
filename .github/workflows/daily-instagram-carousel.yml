@@ -28,6 +28,10 @@ jobs:
         working-directory: automation
         run: npm install
 
+      - name: Offline checks (no API calls)
+        working-directory: automation
+        run: npm test
+
       - name: Install Chromium for rendering
         working-directory: automation
         run: npx playwright install --with-deps chromium

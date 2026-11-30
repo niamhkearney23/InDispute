@@ -44,17 +44,38 @@ working copy, commit and push yourself if you run it this way.
 
 ## How it decides what to post
 
-- **Weekday:** searches austlii.edu.au, fedcourt.gov.au, hcourt.gov.au,
-  supremecourt.vic.gov.au and countycourt.vic.gov.au for the most
-  significant recent judgment, preferring commercial/corporate over
-  criminal per CLAUDE.md, but not restricted to those five domains if the
-  model needs a secondary source to confirm a detail.
-- **Friday:** a broader search for a pop-culture-adjacent legal story (The
-  Big Case File), commercial angle preferred, real named people so extra
-  care on confirmed-only, this is where defamation risk actually lives.
-- Either way, if nothing verifiable and worth posting turns up, it skips
-  the day rather than posting something weak. Check `reports/POST-QUEUE.md`
-  for banked runners-up to fill a gap like that.
+Each weekday has its own series label and pillar (CLAUDE.md), so the feed follows the
+six-pillar mix instead of being a court case every day:
+
+| Day (Sydney) | Series label | What it looks for |
+|---|---|---|
+| Monday | CAREER MOVE | getting hired and getting ahead: applications, interviews, CVs, first year |
+| Tuesday | CASE IN 60 | the most significant Australian judgment of the last 1-5 business days, searched on court sites only, commercial preferred over criminal |
+| Wednesday | AI + LAW | a real, recent AI ruling, practice note, sanction or regulator statement |
+| Thursday | THE SHORT ANSWER | what law school does not teach: billing, drafting, court etiquette, networking |
+| Friday | LAW, EXPLAINED | The Big Case File, which must be confirmed by two independent publishers |
+
+**If the day's post cannot be verified** (no qualifying judgment, a Big Case File on one
+source, or a malformed answer) a practical post is written instead (CAREER MOVE on
+Thursday), and the posting kit says so. Only if that also fails does the run produce
+nothing, which fails the workflow loudly as before. The People and Beyond the Degree
+pillars need real people and real program details, so they stay with a human, as does
+The Job Board (live listings and deadlines).
+
+**What comes out is ready to paste.** Captions are plain text (no HTML codes, no
+markdown), never end with a question or a call to comment, never contain an em dash, and
+both the Instagram caption and the LinkedIn post end with "General information only, not
+legal advice." Case posts also carry the internship sign-off.
+
+**A malformed answer gets one repair attempt** (syntax only, no new research) before the
+day is given up.
+
+## Tests
+
+`npm test` (or `node test/offline.mjs`) runs 30 offline checks with canned answers, no
+API key and no cost: the weekday rotation, the backup post, the two source rule, plain
+text captions, the closing question, the disclaimer. The workflow runs them before each
+day's generation, so a broken change fails before it spends anything.
 
 ## If a run fails
 
