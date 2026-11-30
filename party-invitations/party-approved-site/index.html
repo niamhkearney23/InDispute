@@ -341,6 +341,11 @@ form.filed .file{pointer-events:none;opacity:1}
         <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
       </div>
 
+      <div class="field">
+        <label class="lbl" for="mobile"><span>07</span>Mobile number</label>
+        <input type="tel" id="mobile" name="Mobile number" required autocomplete="tel" inputmode="tel">
+      </div>
+
 
       <div class="sign" aria-hidden="true">
         <div class="sig empty" id="sig">Your signature</div>
@@ -503,6 +508,9 @@ form.filed .file{pointer-events:none;opacity:1}
     var email=document.getElementById('email');
     if(!email.value.trim()) return problem('Please add your email, in case we need to reach you.',email.closest('.field'));
     if(!email.checkValidity()) return problem('That email address does not look right.',email.closest('.field'));
+    var mobile=document.getElementById('mobile');
+    if(!mobile.value.trim()) return problem('Please add your mobile number, in case we need to text you.',mobile.closest('.field'));
+    if((mobile.value.match(/\d/g)||[]).length<8) return problem('That mobile number does not look right.',mobile.closest('.field'));
     err.textContent='';
     if(!live&&!SHEET_URL){filed(true);return}
     btn.disabled=true; btn.textContent='Sending…';
