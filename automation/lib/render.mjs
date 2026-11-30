@@ -57,6 +57,10 @@ body.dark{background:#141A28;color:#EDE7DC;}
 .dark .learn{border-left-color:#6E86C9;color:#EDE7DC;}
 .learn b{font-style:normal;font-weight:600;}
 
+/* the words sit in the middle of the space between the label and the footer, so a short
+   slide is balanced instead of top heavy; a long one still starts under the label */
+.content{flex:1;display:flex;flex-direction:column;justify-content:safe center;padding:40px 0;}
+.content .lg,.content .md{margin-top:0;}
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:50px;}
 .cite{font-family:'TikTok Sans',sans-serif;font-size:19px;line-height:1.55;
   font-weight:500;color:#9A9384;max-width:680px;}
@@ -75,7 +79,7 @@ export function slideHtml({ kicker, inner, cite, dark = false, swipe = false }) 
   return `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head>
 <body class="${dark ? "dark" : ""}"><div class="page">
   <div class="kicker">${kicker}</div>
-  ${inner}
+  <div class="content">${inner}</div>
   <div class="foot"><div class="cite">${cite}</div>${sw}</div>
 </div></body></html>`;
 }

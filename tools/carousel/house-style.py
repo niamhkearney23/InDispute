@@ -48,6 +48,10 @@ body.dark{background:#141A28;color:#EDE7DC;}
 .body b{font-weight:600;color:#171D2B;}
 .dark .body b{color:#EDE7DC;}
 
+/* the words sit in the middle of the space between the label and the footer, so a short
+   slide is balanced instead of top heavy; a long one still starts under the label */
+.content{flex:1;display:flex;flex-direction:column;justify-content:safe center;padding:40px 0;}
+.content .lg,.content .md{margin-top:0;}
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:50px;}
 .cite{font-family:'TikTok Sans',sans-serif;font-size:19px;line-height:1.55;
   font-weight:500;color:#9A9384;max-width:680px;}
@@ -68,7 +72,7 @@ def slide(slug, kicker, inner, cite=CITE, dark=False, swipe=False):
     html = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head>
 <body class="{'dark' if dark else ''}"><div class="page">
   <div class="kicker">{kicker}</div>
-  {inner}
+  <div class="content">{inner}</div>
   <div class="foot"><div class="cite">{cite}</div>{sw}</div>
 </div></body></html>"""
     (OUT / f"{slug}.html").write_text(html)
