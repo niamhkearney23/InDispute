@@ -10,8 +10,8 @@
 
 with checks(n, what, ok) as (
   values
-  (1, 'The database is at the version the website expects (0059)',
-     (select public.schema_version()) = '0059'),
+  (1, 'The database is at the version the website expects (0060)',
+     (select public.schema_version()) = '0060'),
 
   (2, 'No question is published without a lawyer''s sign-off on its current wording',
      not exists (
@@ -201,7 +201,13 @@ with checks(n, what, ok) as (
      exists (select 1 from pg_constraint c
               where c.conrelid = 'public.studio_consents'::regclass
                 and c.conname = 'studio_consents_notice_version_check'
-                and pg_get_constraintdef(c.oid) like '%[a-z]?%'))
+                and pg_get_constraintdef(c.oid) like '%[a-z]?%')),
+  (24, 'Studio self-review is a switch, off unless turned on, and stamped (0060)',
+     exists (select 1 from pg_class c where c.oid = 'public.studio_settings'::regclass and c.relrowsecurity)
+     and not has_table_privilege('authenticated', 'public.studio_settings', 'SELECT')
+     and not has_table_privilege('service_role', 'public.studio_settings', 'UPDATE')
+     and exists (select 1 from information_schema.columns
+              where table_schema = 'public' and table_name = 'studio_reviews' and column_name = 'self_review'))
 )
 select n as "#", what as "check", case when ok then 'OK' else 'NOT OK' end as result
 from checks

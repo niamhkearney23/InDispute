@@ -6,7 +6,7 @@ import { checkReviewer } from '@/lib/admin/guard';
 import { emailFeedbackLater } from '@/lib/email/notify';
 import { studioExercise } from '@/content/studio/exercises';
 import { createServiceClient } from '@/lib/supabase/service';
-import { logStudioAccess, sharedAttempt } from '@/lib/studio/service';
+import { logStudioAccess, sharedAttempt, studioSelfReviewAllowed } from '@/lib/studio/service';
 import { CommentDecisionsSchema, ScoreOverridesSchema } from '@/lib/studio/rules';
 import type { AdminState } from '../actions';
 
@@ -59,7 +59,11 @@ export async function reviewStudioAttempt(_state: AdminState, formData: FormData
 
   const attempt = await sharedAttempt(values.attemptId);
   if (!attempt) return { error: 'That recording is no longer shared with the coaches.' };
-  if (attempt.userId === reviewerId) return { error: 'Nobody reviews their own recording.' };
+  // Your own recording only while the testing switch is on (0060); the database
+  // checks again and stamps the review as a self-review.
+  if (attempt.userId === reviewerId && !(await studioSelfReviewAllowed())) {
+    return { error: 'Nobody reviews their own recording.' };
+  }
 
   const { error } = await createServiceClient().from('studio_reviews').insert({
     attempt_id: attempt.id,

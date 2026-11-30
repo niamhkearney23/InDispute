@@ -138,7 +138,7 @@ export async function reviewsFor(attemptId: string, viaService = false): Promise
   const db = viaService ? createServiceClient() : await createSupabaseServerClient();
   const { data } = await db
     .from('studio_reviews')
-    .select('id, reviewer_id, feedback, score_overrides, ai_comment_decisions, follow_up_exercise_key, created_at')
+    .select('id, reviewer_id, feedback, score_overrides, ai_comment_decisions, follow_up_exercise_key, created_at, self_review')
     .eq('attempt_id', attemptId)
     .order('created_at', { ascending: false });
   const rows = (data ?? []) as Record<string, unknown>[];
@@ -147,10 +147,12 @@ export async function reviewsFor(attemptId: string, viaService = false): Promise
     .from('profiles')
     .select('id, display_name')
     .in('id', [...new Set(rows.map((r) => r.reviewer_id as string))]);
-  const names = new Map((people ?? []).map((p) => [p.id as string, (p.display_name as string | null) ?? 'Your coach']));
+  const names = new Map((people ?? []).map((p) => [p.id as string, (p.display_name as string | null) ?? 'Your supervisor']));
   return rows.map((r) => ({
     id: r.id as string,
-    reviewerName: names.get(r.reviewer_id as string) ?? 'Your coach',
+    // A review of one's own recording, written while the testing switch was on
+    // (0060), says so wherever it is shown.
+    reviewerName: `${names.get(r.reviewer_id as string) ?? 'Your supervisor'}${r.self_review === true ? ' (self-review, for testing)' : ''}`,
     feedback: r.feedback as string,
     scoreOverrides: (r.score_overrides as Record<string, number | 'not_assessed'>) ?? {},
     commentDecisions: (r.ai_comment_decisions as Record<string, 'approved' | 'rejected'>) ?? {},
@@ -243,4 +245,13 @@ export async function logStudioAccess(
     .insert({ attempt_id: attemptId, staff_id: staffId, action });
   if (error) console.error('[studio] access could not be logged', error);
   return !error;
+}
+
+/**
+ * Whether a lawyer may review their own Studio recording (0060): a testing
+ * switch, off unless turned on in the Supabase SQL editor. A failed read is off.
+ */
+export async function studioSelfReviewAllowed(): Promise<boolean> {
+  const { data, error } = await createServiceClient().rpc('studio_self_review_allowed');
+  return !error && data === true;
 }

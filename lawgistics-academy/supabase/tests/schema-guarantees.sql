@@ -4899,6 +4899,11 @@ select pg_temp.expect(
   and not exists (select 1 from information_schema.columns where table_schema = 'public'
                    and table_name = 'ask_usage' and column_name in ('question', 'answer', 'body', 'text')),
   'the question counter is the server''s alone and keeps nothing anybody typed');
+select pg_temp.expect(
+  not has_table_privilege('authenticated', 'public.studio_settings', 'SELECT')
+  and not has_table_privilege('service_role', 'public.studio_settings', 'UPDATE')
+  and (select self_review_allowed from public.studio_settings where id) = false,
+  'Studio self-review is off, and no account the app runs as can turn it on');
 
 select pg_temp.expect_failure(
   $$insert into public.studio_attempts (user_id, exercise_key, exercise_hash, recording_path)

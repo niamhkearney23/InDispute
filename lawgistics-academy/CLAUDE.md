@@ -1292,3 +1292,13 @@ guarantee for it, and plant a deliberate error to prove the test catches it.
   take these") apart from tasks whose every place is taken ("Already full", at
   the end), and drops the "For everyone" pill from the learner's list (Admin
   still shows how many places a task has).
+
+- **Studio self-review switch** (`0060`, the owner, November 2026: "change it
+  so I can review my own work ... I just want to test something"; told why the
+  rule exists, "remove it as I say"). Kept as a switch, not removed:
+  `studio_settings.self_review_allowed`, off by default, readable by the server
+  only and writable by nobody the app runs as, so it is turned on and off in the
+  Supabase SQL editor. While it is on, a lawyer may review their own shared
+  recording; the database stamps that review `self_review = true` and every page
+  names it "(self-review, for testing)". Off again, the old rule holds
+  exactly. Work-board hand-ins and practice files are unchanged.

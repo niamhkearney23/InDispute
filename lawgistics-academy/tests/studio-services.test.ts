@@ -216,3 +216,15 @@ test('a consent notice version the database accepts: the notice version has a le
   const migration = fs.readFileSync(path.join(__dirname, '..', 'supabase/migrations/0059_notice_version_letter.sql'), 'utf8');
   assert.match(migration, /\[a-z\]\?/);
 });
+
+test('reviewing your own recording is a switch, off by default, checked twice and stamped (0060)', () => {
+  const migration = fs.readFileSync(path.join(__dirname, '..', 'supabase/migrations/0060_studio_self_review.sql'), 'utf8');
+  assert.match(migration, /self_review_allowed\s+boolean not null default false/);
+  assert.match(migration, /revoke insert, update, delete, truncate on public\.studio_settings from service_role/);
+  assert.match(migration, /if not public\.studio_self_review_allowed\(\) then\s+raise exception 'Nobody reviews their own attempt\.'/);
+  assert.match(migration, /new\.self_review := true;/);
+  const action = fs.readFileSync(path.join(__dirname, '..', 'src/app/admin/studio/actions.ts'), 'utf8');
+  assert.match(action, /attempt\.userId === reviewerId && !\(await studioSelfReviewAllowed\(\)\)/);
+  const service = fs.readFileSync(path.join(__dirname, '..', 'src/lib/studio/service.ts'), 'utf8');
+  assert.match(service, /self-review, for testing/);
+});

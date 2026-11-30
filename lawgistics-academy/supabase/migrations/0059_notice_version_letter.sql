@@ -13,17 +13,3 @@ alter table public.studio_consents
 alter table public.studio_consents
   add constraint studio_consents_notice_version_check
   check (notice_version ~ '^[0-9]{4}-[0-9]{2}[a-z]?$');
-
-do $$
-begin
-  if to_regprocedure('public.refuse_erased_callers()') is not null then
-    perform public.refuse_erased_callers();
-  end if;
-end
-$$;
-
-create or replace function public.schema_version()
-returns text language sql immutable set search_path = public as $$ select '0059'::text $$;
-
-revoke all on function public.schema_version() from public, anon, authenticated;
-grant execute on function public.schema_version() to service_role;
