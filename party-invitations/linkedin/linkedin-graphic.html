@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=block">
+<style>
+html,body{margin:0;padding:0}
+#art{position:relative;width:1080px;height:1350px;overflow:hidden;background-color:#eae4d8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .07 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:#1b1915;text-align:center;
+  font-family:"Instrument Serif",serif;padding:64px 80px 0;box-sizing:border-box;font-synthesis:none}
+.head{display:flex;justify-content:space-between;font:500 19px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;padding-bottom:16px;border-bottom:1.5px solid #1b1915}
+.greet{font:italic 400 46px/1.15 "Instrument Serif",serif;margin:38px 0 0}
+.yr{font:400 100px/1 "Instrument Serif",serif;color:#bf3a2f;margin:12px 0 0}
+.op,.st{font-size:184px;line-height:.86;display:block}
+.op{font-style:italic;margin-top:6px}
+.st{letter-spacing:-.015em}
+.party{font:italic 400 50px/1.1 "Instrument Serif",serif;margin:20px 0 0}
+dl{margin:32px 0 0;border-top:1.5px solid #1b1915;text-align:left}
+.row{display:grid;grid-template-columns:230px 1fr;align-items:baseline;padding:15px 0;border-bottom:1px solid rgba(27,25,21,.3)}
+dt{font:500 19px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;color:#625d54}
+dt span{font-weight:400;opacity:.75;margin-right:16px}
+dd{margin:0;font:400 36px/1.15 "Instrument Serif",serif}
+dd.small{font-size:31px;line-height:1.2}
+.stamp{position:absolute;right:70px;bottom:44px;width:330px;color:#bf3a2f;mix-blend-mode:multiply;opacity:.9;transform:rotate(7deg)}
+.foot{position:absolute;left:80px;bottom:62px;text-align:left;font:500 19px/1.5 "IBM Plex Mono",monospace;letter-spacing:.14em;color:#625d54}
+.foot b{display:block;color:#1b1915;font-weight:600;letter-spacing:.06em;font-size:22px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><filter id="ink" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="11" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -12 0 0 0 9" result="grainMask"/>
+      <feComposite in="rough" in2="grainMask" operator="in" result="worn"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="7" result="blot"/>
+      <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.2 0 0 0 2.55" result="blotMask"/>
+      <feComposite in="worn" in2="blotMask" operator="in"/>
+    </filter></defs></svg>
+<div id="art">
+  <div class="head"><span>FORM TP-27</span><span>NOTICE OF APPLICATION</span></div>
+  <p class="greet">You’re invited to the</p>
+  <p class="yr">2027</p>
+  <h1 style="margin:0;font-weight:400"><span class="op">Opening</span><span class="st">Statement</span></h1>
+  <p class="party">New Year’s party by Thomas Philip</p>
+  <dl>
+    <div class="row"><dt><span>01</span>DATE</dt><dd>Friday, 8 January 2027</dd></div>
+    <div class="row"><dt><span>02</span>TIME</dt><dd>6:30pm onwards</dd></div>
+    <div class="row"><dt><span>03</span>VENUE</dt><dd class="small">Thomas Philip, 5-1, Jalan 22A/70A Wisma CKL,<br>Desa Sri Hartamas, Kuala Lumpur</dd></div>
+    <div class="row"><dt><span>04</span>RSVP BY</dt><dd>15 December 2026</dd></div>
+  </dl>
+  <svg class="stamp" viewBox="0 0 460 270" role="img" aria-label="Party Approved">
+    <g filter="url(#ink)">
+      <rect x="5" y="5" width="450" height="260" rx="7" fill="none" stroke="currentColor" stroke-width="5"/>
+      <rect x="15" y="15" width="430" height="240" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <g fill="currentColor" font-family="'Big Shoulders Display',Impact,sans-serif" font-weight="900">
+        <text x="32" y="121" font-size="116" textLength="236" lengthAdjust="spacingAndGlyphs">PARTY</text>
+        <text x="32" y="221" font-size="116" textLength="396" lengthAdjust="spacingAndGlyphs">APPROVED</text>
+        <text x="230" y="244" font-size="12.5" font-family="'IBM Plex Mono',monospace" font-weight="600" letter-spacing="3" text-anchor="middle">OPENING STATEMENT · 08.01.2027</text>
+      </g>
+    </g>
+  </svg>
+  <p class="foot">RSVP AT<b>invitationtp2027.netlify.app</b></p>
+</div></body></html>
