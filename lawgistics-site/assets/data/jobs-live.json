@@ -1,25 +1,35 @@
 {
-  "generatedDate": "2026-11-30",
+  "generatedDate": "2026-12-01",
   "jobs": [
     {
-      "employer": "The Law Society of New South Wales",
-      "program": "NSW Clerkship Recruitment Program — Summer Clerkships 2027/28 (2027 recruitment round)",
+      "employer": "The Law Society of NSW (scheme-wide dates for participating firms)",
+      "program": "Summer Clerkship 2027/28 recruitment round",
       "jurisdiction": "NSW",
       "opens": "2027-06-09",
       "closes": null,
-      "notes": "The Law Society's clerkship page publishes 2027 recruitment dates confirming applications for summer clerkships open 9:00am AEST on Wednesday 9 June 2027; the closing date (and offer dates) are not stated on the page I could verify, so closes is null — participating firms set their own closing date within the scheme window, and eligibility under the scheme is normally limited to penultimate- or final-year students.",
+      "notes": "Scheme opens 9:00am AEST Wed 9 June 2027; the Law Society lists two permitted closing dates (Sun 4 July and Sun 11 July 2027, 11:59pm AEST) with each participating firm setting its own, so a single close date cannot be confirmed — offers can be made from 9:00am 8 September 2027, and applicants must be in their penultimate or final year.",
       "url": "https://www.lawsociety.com.au/Legal-Communities/Law-Students/Clerkship-Recruitment-Program",
-      "verifiedDate": "2026-11-30"
+      "verifiedDate": "2026-12-01"
     },
     {
-      "employer": "Queensland Law Society",
-      "program": "QLS Seasonal Clerkship and Graduate Recruitment scheme",
-      "jurisdiction": "QLD",
+      "employer": "Clayton Utz",
+      "program": "Seasonal Clerkship 2027/28",
+      "jurisdiction": "National",
       "opens": null,
       "closes": null,
-      "notes": "This is the live official QLS page for the Queensland seasonal clerkship and graduate recruitment scheme, but I could not confirm current-round opening or closing dates from the source, so both dates are null — students should check the page directly for the next round's key dates.",
-      "url": "https://www.qls.com.au/the-hub-early-career-lawyers/your-legal-career/seasonal-clerkship-and-graduate-recruitment",
-      "verifiedDate": "2026-11-30"
+      "notes": "The firm's own clerkship page states applications are currently closed and will open in June for the 2027/28 seasonal clerkship program, but no exact 2027 open or close dates are published yet (the dates currently shown on the page are the completed 2026 round).",
+      "url": "https://www.claytonutz.com/early-careers/clerkship-program/",
+      "verifiedDate": "2026-12-01"
+    },
+    {
+      "employer": "HWL Ebsworth",
+      "program": "Clerkship Program 2027/2028",
+      "jurisdiction": "National (incl. Sydney/Norwest, Melbourne, Adelaide, Perth, Darwin, Hobart)",
+      "opens": null,
+      "closes": null,
+      "notes": "The firm's graduate centre page confirms the 2027/2028 clerkship program will be advertised in line with the relevant Law Society/Institute guidelines in each state, but only the now-closed 2026/2027 dates are published, so no future dates can be confirmed.",
+      "url": "https://hwlebsworth.com.au/graduate-centre/",
+      "verifiedDate": "2026-12-01"
     }
   ]
 }
