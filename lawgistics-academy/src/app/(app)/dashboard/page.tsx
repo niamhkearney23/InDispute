@@ -30,6 +30,7 @@ import { mattersForLearner } from '@/lib/matters/service';
 import { requireAccess } from '@/lib/access/service';
 import { scheduleForPerson } from '@/lib/training/cohorts';
 import { morningNoteFor } from '@/lib/notes/service';
+import { DeskMark } from '@/components/desk-mark';
 import { MorningNoteCard } from '@/components/morning-note';
 import { LearnerTour } from '@/components/learner-tour';
 import { nextTask } from '@/lib/homework/next-task';
@@ -39,12 +40,7 @@ import { readingForWeek, readingWeekOf, startsAWeek } from '@/content/seed/readi
 
 export const metadata: Metadata = { title: 'Today' };
 
-
-export default async function DashboardPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ tour?: string }>;
-}) {
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ tour?: string }> }) {
   await requireAccess();
   // Already read by requireAccess and the layout; cached for this page view.
   const user = await getCurrentUser();
@@ -182,8 +178,7 @@ export default async function DashboardPage({
   // would put the same document in front of somebody twice and make the shorter
   // notice look like a second, different thing they had missed.
   const hasChecklist = joining.steps.length > 0;
-  const questionCount =
-    QUESTIONS_PER_MINUTE_GOAL[profile.dailyGoalMinutes] ?? QUESTIONS_PER_MINUTE_GOAL[10];
+  const questionCount = QUESTIONS_PER_MINUTE_GOAL[profile.dailyGoalMinutes] ?? QUESTIONS_PER_MINUTE_GOAL[10];
 
   const todayTask = homework.state === 'day' && profile.startsOn ? homeworkForDay(homework.day) : undefined;
   // The week's reading, said once, on the first working day of the week
@@ -205,7 +200,11 @@ export default async function DashboardPage({
           href: '/start',
         }
       : !joining.cleared
-        ? { label: 'Your joining list', meta: 'All done · somebody at the firm will look it over', href: '/start' }
+        ? {
+            label: 'Your joining list',
+            meta: 'All done · somebody at the firm will look it over',
+            href: '/start',
+          }
         : null
     : firmOutstanding.length > 0
       ? {
@@ -214,8 +213,7 @@ export default async function DashboardPage({
               ? `Read "${firmOutstanding[0].name}"`
               : `Read the firm's ${firmOutstanding.length} documents`,
           meta: 'The firm asks you to read this before you start',
-          href:
-            firmOutstanding.length === 1 ? `/modules/firm/${firmOutstanding[0].slug}` : '/modules',
+          href: firmOutstanding.length === 1 ? `/modules/firm/${firmOutstanding[0].slug}` : '/modules',
         }
       : null;
   const openMatter = matters.find((m) => m.latest?.stage === 'working') ?? null;
@@ -232,7 +230,11 @@ export default async function DashboardPage({
     goal: { questions: questionCount, answered: overview.answeredToday },
     homework:
       todayTask && homework.state === 'day'
-        ? { day: homework.day, title: todayTask.title, done: declaredDays.has(homework.day) }
+        ? {
+            day: homework.day,
+            title: todayTask.title,
+            done: declaredDays.has(homework.day),
+          }
         : null,
     reading: weekReading
       ? {
@@ -267,7 +269,6 @@ export default async function DashboardPage({
       : null,
   });
 
-
   // One action above the checklist: what to do next, when, and where the
   // feedback is. Work sent back comes before anything new (next-task.ts).
   const myWork = workTasks
@@ -292,7 +293,11 @@ export default async function DashboardPage({
     needsDiagnostic,
     openRound:
       open && roundNow
-        ? { number: roundNow.number, closesLabel: roundNow.closesLabel, left: Math.max(0, ROUND_SIZE - roundNow.answered) }
+        ? {
+            number: roundNow.number,
+            closesLabel: roundNow.closesLabel,
+            left: Math.max(0, ROUND_SIZE - roundNow.answered),
+          }
         : null,
     nextRound: open && roundNext ? { number: roundNext.number, opensLabel: roundNext.opensLabel } : null,
     openMatter: openMatter ? { id: openMatter.matter.id, title: openMatter.matter.title } : null,
@@ -300,7 +305,11 @@ export default async function DashboardPage({
     work: myWork,
     homework:
       todayTask && homework.state === 'day'
-        ? { day: homework.day, title: todayTask.title, done: declaredDays.has(homework.day) }
+        ? {
+            day: homework.day,
+            title: todayTask.title,
+            done: declaredDays.has(homework.day),
+          }
         : null,
     goal: rounds ? null : { questions: questionCount, answered: overview.answeredToday },
     trainingOpen: open && !needsDiagnostic,
@@ -314,26 +323,49 @@ export default async function DashboardPage({
         ? 'Train again'
         : short;
 
-  const tile =
-    'pressable flex flex-col gap-1 rounded-xl border border-rule bg-paper-raised p-4 hover:border-rule-strong sm:p-5';
+  const tile = 'pressable flex flex-col gap-1 border-t border-rule pt-4 hover:border-ink';
 
   return (
-    <div className="space-y-6">
-      {/* Who it is for, and when: compact, so the next action is in view. */}
-      <header>
-        <p className="eyebrow mb-1">
-          {new Intl.DateTimeFormat('en-GB', {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'long',
-            timeZone: profile.timezone,
-          }).format(new Date())}
-          {homework.state === 'day' && profile.startsOn ? ` · Day ${homework.day} of 20` : ''}
-        </p>
-        <h1 id="main-title" tabIndex={-1} className="text-[1.75rem] leading-tight break-words focus:outline-none sm:text-[2rem]">
-          {greeting(new Date(), profile.timezone)}
-          {greetingName(profile.displayName) ? `, ${greetingName(profile.displayName)}` : ''}
-        </h1>
+    <div className="space-y-10">
+      {/* The masthead: the date as a reference, the greeting set large, three
+          figures as a ledger, and the drawing in the margin. */}
+      <header className="grid items-end gap-6 border-b border-rule pb-8 lg:grid-cols-[minmax(0,1fr)_220px]">
+        <div className="min-w-0">
+          <p className="eyebrow mb-3">
+            {new Intl.DateTimeFormat('en-GB', {
+              weekday: 'long',
+              day: 'numeric',
+              month: 'long',
+              timeZone: profile.timezone,
+            }).format(new Date())}
+            {homework.state === 'day' && profile.startsOn ? ` · Day ${homework.day} of 20` : ''}
+          </p>
+          <h1
+            id="main-title"
+            tabIndex={-1}
+            className="text-[2.75rem] leading-[1.02] break-words focus:outline-none sm:text-[4.25rem]"
+          >
+            {greeting(new Date(), profile.timezone)}
+            {greetingName(profile.displayName) ? (
+              <>
+                , <em className="italic">{greetingName(profile.displayName)}</em>
+              </>
+            ) : null}
+          </h1>
+          <dl className="mt-7 grid max-w-xl grid-cols-3 divide-x divide-rule border-y border-rule">
+            {[
+              ['Answered today', String(overview.answeredToday)],
+              ['Streak', `${overview.currentStreak} ${overview.currentStreak === 1 ? 'day' : 'days'}`],
+              ['Level', skill ? SKILL_LEVELS[skill].name : 'Not yet'],
+            ].map(([label, value]) => (
+              <div key={label} className="px-3 py-3 first:pl-0 sm:px-4">
+                <dt className="eyebrow text-[0.625rem]">{label}</dt>
+                <dd className="mt-1 font-serif text-[1.625rem] leading-none text-ink">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <DeskMark className="hidden w-[220px] lg:block" />
       </header>
 
       {/* Four places, what each is for, and only what this person has. */}
@@ -376,18 +408,19 @@ export default async function DashboardPage({
         <p className="flex items-start gap-2.5 rounded-lg border border-rule bg-paper-raised px-4 py-2.5 text-sm text-slate">
           <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-warn" />
           <span>
-            <strong className="font-semibold text-ink">Programme confirmation pending.</strong>{' '}
-            Modules, questions and practice files work now. Trainee work appears once your
-            supervisor confirms you.
+            <strong className="font-semibold text-ink">Programme confirmation pending.</strong> Modules,
+            questions and practice files work now. Trainee work appears once your supervisor confirms you.
           </span>
         </p>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:items-start">
-        <div className="min-w-0 space-y-6">
-          {note ? <MorningNoteCard note={note} timezone={profile.timezone} /> : null}
-
-
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+        <div className="min-w-0 space-y-10 lg:col-span-8">
+          {note ? (
+            <div className="lg:hidden">
+              <MorningNoteCard note={note} timezone={profile.timezone} />
+            </div>
+          ) : null}
           <div id="training" className="scroll-mt-24">
             <TodayList
               items={setForToday}
@@ -436,15 +469,26 @@ export default async function DashboardPage({
 
         {/* Beside the main task on a wide screen, under it otherwise: where
             they stand, the programme, and the day's fact. */}
-        <aside aria-label="Your progress and programme" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+        <aside
+          aria-label="Your supervisor, progress and programme"
+          className="grid gap-8 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1"
+        >
+          {note ? (
+            <div className="hidden lg:block">
+              <MorningNoteCard note={note} timezone={profile.timezone} />
+            </div>
+          ) : null}
           {/* Everything about how they are doing lives on Progress; here, a summary. */}
           <Link href="/skills" className={tile}>
             <span className="eyebrow">Your progress</span>
             <span className="mt-1 text-[0.9375rem] font-semibold text-ink">
-              {skill ? `${SKILL_LEVELS[skill].name} level` : `Your level shows after ${LEVEL_MIN_ANSWERS} answers`}
+              {skill
+                ? `${SKILL_LEVELS[skill].name} level`
+                : `Your level shows after ${LEVEL_MIN_ANSWERS} answers`}
             </span>
             <span className="text-sm text-muted">
-              {overview.answeredToday} answered today · {overview.currentStreak}-day streak
+              {overview.answeredToday} answered today · {overview.currentStreak}
+              -day streak
             </span>
             <span className="mt-2 text-sm font-medium text-periwinkle-ink">See your progress ›</span>
           </Link>

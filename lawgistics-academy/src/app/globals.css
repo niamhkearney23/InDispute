@@ -39,6 +39,8 @@
   --color-periwinkle: #5c68c4;
   --color-periwinkle-ink: #3f4a9f;
   --color-periwinkle-wash: #eceefa;
+  /* The Modern Law School's one accent (the theme sets the real value). */
+  --color-chartreuse: #c5cb6a;
 
   --color-verdict-correct: #2f5d4f;
   --color-verdict-correct-wash: #eaf1ee;
@@ -63,6 +65,8 @@
     Georgia, ui-serif, serif;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', sans-serif;
+  /* Module numbers, dates, metadata and references. */
+  --font-mono: var(--font-code), ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --radius-sm: 3px;
   --radius-md: 5px;
@@ -400,29 +404,43 @@
    of every page. No gold, by the owner's choice; the taupe is the firm's.
    ========================================================================== */
 .theme-paper {
-  --color-paper: #f7f5f0;
-  --color-paper-raised: #ffffff;
-  --color-paper-sunk: #efebe3;
-  --color-ink: #0f1e35;
-  --color-charcoal: #22304a;
-  --color-slate: #4a5160;
-  --color-muted: #5e6573;
-  --color-rule: #e4ded3;
-  --color-rule-strong: #cfc7b8;
-  /* Navy leads, with paper type on it, unless the firm set its own colour. */
-  --color-accent: var(--brand-accent, #0f1e35);
-  --color-accent-soft: #1b2c47;
-  --color-accent-wash: #ece7dd;
-  /* The details colour. */
-  --color-ice: #746c5a;
-  --color-verdict-correct: #2c6a4c;
-  --color-verdict-correct-wash: #e6f0ea;
+  /* The Modern Law School (the owner's brief, December 2026): warm ivory,
+     midnight navy, charcoal, and one restrained muted chartreuse for what is
+     current, selected or in progress. Thin rules instead of shadows; corners
+     nearly square. */
+  --color-paper: #f4f1ea;
+  --color-paper-raised: #fbfaf6;
+  --color-paper-sunk: #ebe6da;
+  --color-ink: #0e1a2b;
+  --color-charcoal: #2a2d31;
+  --color-slate: #464a50;
+  --color-muted: #63666b;
+  --color-rule: #dcd5c6;
+  --color-rule-strong: #b9b09d;
+  /* Navy leads, with ivory type on it, unless the firm set its own colour. */
+  --color-accent: var(--brand-accent, #0e1a2b);
+  --color-accent-soft: #1b2a40;
+  --color-accent-wash: #e8e3d6;
+  /* The chartreuse takes the place the periwinkle had: selection and progress. */
+  --color-periwinkle: #a4ab3c;
+  --color-periwinkle-ink: #4f5514;
+  --color-periwinkle-wash: #ecedd3;
+  --color-chartreuse: #c5cb6a;
+  /* Small labels and details: charcoal at a lower weight, in the mono face. */
+  --color-ice: #63666b;
+  --color-verdict-correct: #2c5f45;
+  --color-verdict-correct-wash: #e4ede6;
   --color-verdict-wrong: #8e2a36;
-  --color-verdict-wrong-wash: #f6e9ea;
-  --color-warn: #8a5a12;
-  --color-warn-wash: #fbf3e2;
-  --shadow-card: 0 1px 2px rgba(15, 30, 53, 0.05), 0 10px 24px -10px rgba(15, 30, 53, 0.08);
-  --shadow-raised: 0 1px 2px rgba(15, 30, 53, 0.06), 0 16px 36px -16px rgba(15, 30, 53, 0.16);
+  --color-verdict-wrong-wash: #f4e7e6;
+  --color-warn: #7d5512;
+  --color-warn-wash: #f6efdc;
+  --shadow-card: none;
+  --shadow-raised: none;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
   color-scheme: light;
   background-color: var(--color-paper);
   color: var(--color-ink);
@@ -433,18 +451,25 @@
   background-color: var(--color-paper);
 }
 
-/* Small labels in the firm's taupe, spaced like a letterhead. */
+/* Small labels set like a case reference: the mono face, small capitals. */
 .theme-paper .eyebrow {
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-family: var(--font-code), ui-monospace, monospace;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   color: var(--color-ice);
 }
 
-/* Panels: white cards on the paper, a hairline, a soft shadow. */
+/* Instrument Serif has one weight: headlines set large and never bolded. */
+.theme-paper :is(h1, h2, h3, h4):not(.font-sans) {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Panels: a lighter ivory on the paper, a hairline, no shadow. */
 .theme-paper .panel {
   background-color: var(--color-paper-raised);
   border-color: var(--color-rule);
-  box-shadow: var(--shadow-card);
+  box-shadow: none;
 }
 
 /* The greeting card is navy with paper type, its details in a light taupe. */

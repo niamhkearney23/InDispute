@@ -1,5 +1,5 @@
 import Link from '@/components/app-link';
-import { Card, Pill } from '@/components/ui';
+import { Pill } from '@/components/ui';
 import { Avatar } from '@/components/avatar';
 import type { CoachSession } from '@/lib/lessons/sessions';
 import { Materials } from '@/components/materials';
@@ -30,9 +30,9 @@ export function SessionCard({
   materials?: WorkPost[];
 }) {
   return (
-    <Card>
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        <Pill tone="accent">This morning</Pill>
+    <section className="border-t border-ink pt-4">
+      <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="eyebrow">This morning</span>
         {session.traineesOnly ? <Pill>Trainees only</Pill> : null}
         {session.publishedByName ? (
           <span className="flex items-center gap-1.5 text-xs text-muted">
@@ -47,12 +47,12 @@ export function SessionCard({
         ) : null}
       </div>
 
-      <h2 className="text-xl sm:text-2xl">{session.title}</h2>
+      <h2 className="text-[1.75rem] leading-tight sm:text-[2.125rem]">{session.title}</h2>
       {session.summary ? (
         <p className="mt-1.5 max-w-2xl text-sm text-slate">{session.summary}</p>
       ) : null}
 
-      <div className="mt-4 aspect-video w-full overflow-hidden rounded-md border border-rule bg-paper-sunk">
+      <div className="mt-5 aspect-video w-full overflow-hidden border border-rule bg-paper-sunk">
         <iframe
           src={session.url}
           title={session.title}
@@ -79,6 +79,6 @@ export function SessionCard({
           </Link>
         </p>
       ) : null}
-    </Card>
+    </section>
   );
 }

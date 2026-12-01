@@ -1302,3 +1302,24 @@ guarantee for it, and plant a deliberate error to prove the test catches it.
   recording; the database stamps that review `self_review = true` and every page
   names it "(self-review, for testing)". Off again, the old rule holds
   exactly. Work-board hand-ins and practice files are unchanged.
+
+- **The Modern Law School** (the owner's brief, December 2026: "editorial
+  sophistication of an independent design magazine, the precision of Linear,
+  the credibility of Harvey, the immersion of MasterClass"; no gavels, no
+  scales, no purple, no generic SaaS cards). Phase one: the design system and
+  Today. **Tokens** (`.theme-paper` in `globals.css`): warm ivory paper
+  (#f4f1ea), midnight navy ink (#0e1a2b), charcoal, and one muted chartreuse
+  (`chartreuse` #c5cb6a, and the old `periwinkle` names now carry it) for what
+  is current, selected or in progress; thin rules instead of shadows; corners
+  2 to 4px. **Type** (`layout.tsx`): Instrument Serif for headlines (one weight,
+  never bolded), Geist for the interface, IBM Plex Mono (`font-mono`, and every
+  `.eyebrow`) for numbers, dates, metadata and references. **Today**: a
+  masthead (the date as a reference, the greeting set large with the name in
+  italic, a three-figure ledger, and `DeskMark`, an abstract drawing of a
+  document's clauses with the current one in chartreuse), then "On your desk"
+  (the list as a docket: mono numbers, hairlines, a chartreuse rule on the line
+  to do first) with the morning video under it, and the supervisor's note set
+  as marginalia beside it on a wide screen and above the desk on a phone. Every
+  other page took the new tokens unchanged; their own compositions are the
+  next phase. The scales app icon predates the brief and is a candidate to
+  change.

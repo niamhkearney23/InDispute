@@ -1,27 +1,28 @@
 import type { Metadata, Viewport } from 'next';
 import { connection } from 'next/server';
-import { Figtree, JetBrains_Mono, Newsreader } from 'next/font/google';
+import { Geist, IBM_Plex_Mono, Instrument_Serif } from 'next/font/google';
 import './globals.css';
 import { brand } from '@/lib/brand';
 import { OPEN_COUNTRIES } from '@/lib/countries';
 
-// Headings in an editorial serif, the voice of a law report.
-const display = Newsreader({
+// The Modern Law School (the owner's brief, December 2026): Instrument Serif
+// for editorial headlines, Geist for the interface, IBM Plex Mono for module
+// numbers, dates, metadata and references.
+const display = Instrument_Serif({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: '400',
   style: ['normal', 'italic'],
   variable: '--font-display',
   display: 'swap',
 });
 
-const body = Figtree({
+const body = Geist({
   subsets: ['latin'],
   variable: '--font-body',
   display: 'swap',
 });
 
-// Labels, numbers and dates: a court file's references.
-const code = JetBrains_Mono({
+const code = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
   variable: '--font-code',

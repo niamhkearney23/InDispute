@@ -31,30 +31,39 @@ export function TodayList({
     const number = item.done === null ? null : ++n;
     const isNext = Boolean(upNext) && item.key === upNext;
     const startable = Boolean(item.start && startTraining) && !isNext;
-    const rowClass =
-      'pressable flex min-h-14 items-center gap-3.5 px-4 py-3 hover:bg-paper-sunk/60 active:bg-paper-sunk sm:px-5';
+    const rowClass = cn(
+      'pressable relative flex min-h-16 items-center gap-4 py-3.5 pr-1 pl-4 hover:bg-paper-sunk/50 active:bg-paper-sunk sm:pl-5',
+      // The line to do first carries a chartreuse rule down its left edge.
+      isNext && 'before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:bg-chartreuse',
+    );
     const inner = (
       <>
         <span
           aria-hidden
           className={cn(
-            'flex size-7 shrink-0 items-center justify-center rounded-md text-xs font-semibold',
-            item.done
-              ? 'bg-verdict-correct text-paper'
-              : 'border-[1.5px] ' + (item.urgent ? 'border-ink text-ink' : 'border-rule-strong text-muted'),
+            'flex w-7 shrink-0 items-center justify-start font-mono text-[0.8125rem] tabular-nums',
+            item.done ? 'text-verdict-correct' : item.urgent ? 'text-ink' : 'text-muted',
           )}
         >
-          {item.done ? <CheckIcon className="size-4" /> : (number ?? '▶')}
+          {item.done ? (
+            <CheckIcon className="size-4" />
+          ) : number !== null ? (
+            String(number).padStart(2, '0')
+          ) : (
+            '\u00b7'
+          )}
         </span>
         <span className="min-w-0 flex-1">
           <span className={cn('block font-semibold', item.done && 'text-muted')}>
             {item.label}
             {item.done ? <span className="sr-only"> (done)</span> : null}
           </span>
-          <span className={cn('block text-sm', item.urgent ? 'text-verdict-wrong' : 'text-muted')}>{item.meta}</span>
+          <span className={cn('block text-sm', item.urgent ? 'text-verdict-wrong' : 'text-muted')}>
+            {item.meta}
+          </span>
         </span>
         {isNext ? (
-          <span className="shrink-0 rounded-full bg-periwinkle-wash px-2.5 py-1 text-xs font-medium text-periwinkle-ink">
+          <span className="shrink-0 font-mono text-[0.6875rem] tracking-[0.08em] text-periwinkle-ink uppercase">
             Up next
           </span>
         ) : startable ? (
@@ -79,26 +88,26 @@ export function TodayList({
     );
   };
 
-  const group = 'divide-y divide-rule overflow-hidden rounded-xl border border-rule bg-paper-raised';
+  const group = 'divide-y divide-rule border-y border-rule';
   return (
     <section aria-labelledby="set-for-today" className="space-y-3">
-      <h2 id="set-for-today" className="eyebrow">
-        Set for today
+      <h2 id="set-for-today" className="text-[1.75rem] leading-none sm:text-[2rem]">
+        On your desk
       </h2>
       {items.length === 0 ? (
         // Said, not left blank: a new learner with nothing set yet should
         // know that is expected, and where it will come from.
-        <p className="rounded-xl border border-rule bg-paper-raised px-4 py-4 text-sm text-slate sm:px-5">
-          Nothing is set for today yet. When your supervisor sets work, or your training opens, it
-          appears here.
+        <p className="border-y border-rule py-4 text-sm text-slate">
+          Nothing is set for today yet. When your supervisor sets work, or your training opens, it appears
+          here.
         </p>
       ) : (
         <>
           {required.length > 0 ? (
             <div>
               <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                <h3 className="font-sans text-sm font-semibold text-ink">Required</h3>
-                <p className="text-xs font-medium text-muted tabular-nums">
+                <h3 className="eyebrow">Required</h3>
+                <p className="font-mono text-xs text-muted tabular-nums">
                   {done} of {of} done
                 </p>
               </div>
@@ -108,8 +117,8 @@ export function TodayList({
           {extra.length > 0 ? (
             <div>
               <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                <h3 className="font-sans text-sm font-semibold text-ink">Also today</h3>
-                <p className="text-xs text-muted">Not counted</p>
+                <h3 className="eyebrow">Also today</h3>
+                <p className="font-mono text-xs text-muted">Not counted</p>
               </div>
               <ul className={group}>{extra.map(row)}</ul>
             </div>
