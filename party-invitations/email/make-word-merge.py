@@ -80,14 +80,13 @@ for i, (k, v) in enumerate(rows):
     run(pb, v, SERIF, 13)
 
 # button: a hyperlink whose address is each guest's own invite link
-btn = dict(font=MONO, size=10, color=RGBColor(0xEA, 0xE4, 0xD8), bold=True)
+btn = dict(font=SERIF, size=15, color=RED, bold=False)
 p = para(C, 24, 4)
 fld_char(p, 'begin', btn); instr(p, ' HYPERLINK "', btn)
 fld_char(p, 'begin', btn); instr(p, ' MERGEFIELD "Invite link" ', btn); fld_char(p, 'separate', btn)
 run(p, 'https://rsvp.thomasphilip.com.my/', **btn); fld_char(p, 'end', btn)
 instr(p, '" ', btn); fld_char(p, 'separate', btn)
-r = run(p, '   OPEN YOUR INVITATION   ', spacing=40, **btn)
-shd = OxmlElement('w:shd'); shd.set(qn('w:val'), 'clear'); shd.set(qn('w:fill'), '1B1915'); r._element.rPr.append(shd)
+r = run(p, 'Open your invitation and RSVP \u2192', **btn); r.underline = True
 fld_char(p, 'end', btn)
 run(para(C, 4, 22), 'rsvp.thomasphilip.com.my · it takes a minute', MONO, 9, MUTED)
 
