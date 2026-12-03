@@ -1,2 +1,2 @@
-Email,First name,Full name,Invite link,Sender
-example@firm.com,Mathew,Mathew Lee,https://rsvp.thomasphilip.com.my/?to=Mathew%20Lee,Your name
+Email,First name,Full name,Invited by,Invite link,Sender
+example@firm.com,Mathew,Mathew Lee,Shasha,https://rsvp.thomasphilip.com.my/?to=Mathew%20Lee,Your name

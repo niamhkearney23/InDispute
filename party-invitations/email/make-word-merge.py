@@ -52,7 +52,8 @@ run(p, 'NOTICE OF APPLICATION', MONO, 8, spacing=30)
 p.paragraph_format.tab_stops.add_tab_stop(Cm(15), 2)  # right tab
 
 C = WD_ALIGN_PARAGRAPH.CENTER
-run(para(C, 14), 'You’re invited to the', size=19, italic=True)
+t1 = dict(font=SERIF, size=19, italic=True)
+p = para(C, 14); run(p, 'You’re invited by ', **t1); mergefield(p, 'Invited by', t1); run(p, '\n', **t1); run(p, 'to the', **t1)
 run(para(C, 4), '2027', size=32, color=RED)
 p = para(C, 0); p.paragraph_format.line_spacing = 0.9
 run(p, 'Opening', size=54, italic=True); run(p, '\n'); run(p, 'Statement', size=54)
